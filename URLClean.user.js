@@ -3,7 +3,7 @@
 // @namespace   https://greasyfork.org/en/users/594496-divided-by
 // @author      dividedby
 // @description Cleans URLs from various popular sites and removes tracking parameters
-// @version     5.2.0
+// @version     5.2.1
 // @license     GPL version 3 or any later version; http://www.gnu.org/copyleft/gpl.html
 // @homepageURL https://github.com/dividedby/General-URL-Cleaner-Revived
 // @supportURL  https://github.com/dividedby/General-URL-Cleaner-Revived/issues
@@ -794,6 +794,30 @@
   function transformAmazonUrl(href) {
     const u = new URL(href);
     let result = href;
+
+    // Sponsored-ad links: unwrap /sspa/click to its url= target. Leave every
+    // other /sspa/ link alone: amazonParams strips url=, which breaks them.
+    if (u.pathname.includes("/sspa/")) {
+      if (u.pathname.includes("/sspa/click")) {
+        const target = u.searchParams.get("url");
+        if (target) {
+          try {
+            const dest = new URL(target, u.origin);
+            if (
+              (dest.protocol === "http:" || dest.protocol === "https:") &&
+              !dest.pathname.includes("/sspa/")
+            ) {
+              return amazon.test(dest.host)
+                ? transformAmazonUrl(dest.href)
+                : transformGlobalUrl(dest.href);
+            }
+          } catch {
+            // Leave original sponsored link intact if URL parsing fails
+          }
+        }
+      }
+      return href;
+    }
 
     if (u.pathname.includes("black-curtain-redirect.html")) {
       result = cleanAmazonRedir(u.search) || href;

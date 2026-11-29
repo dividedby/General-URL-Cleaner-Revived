@@ -60,6 +60,17 @@ describe("redirect decoders keep the original link when there is no target", () 
       "https://www.amazon.com/picassoRedirect.html/?foo=1",
     );
   });
+
+  it("Amazon /sspa/ links without a safe target are unchanged", () => {
+    for (const href of [
+      "https://www.amazon.com/sspa/click?spc=abc",
+      "https://www.amazon.com/sspa/click?url=javascript%3Aalert(1)",
+      "https://www.amazon.com/sspa/click?url=%2Fsspa%2Fclick%3Furl%3D%252Fdp%252FB0BV2CB7ST",
+      "https://www.amazon.com/sspa/feedback?url=x&ref_=abc",
+    ]) {
+      assert.equal(transformAmazonUrl(href), href);
+    }
+  });
 });
 
 describe("Google /url redirects", () => {

@@ -7,6 +7,10 @@ The full README (with dev/test/contributing info) lives on GitHub.
 Strips tracking and redirect parameters from URLs on shopping, search, and
 social sites — both the address in your browser bar and the links on the page.
 
+**New in 5.2.1**
+
+- Amazon sponsored product links work again and open the clean product page.
+
 **New in 5.2.0**
 
 - One unusual link (a Disqus profile link, a Google link with no destination)

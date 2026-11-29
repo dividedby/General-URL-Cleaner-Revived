@@ -10,6 +10,11 @@ in your browser bar and the links on the page.
 
 ## What's new
 
+### 5.2.1
+
+- **Amazon sponsored links fixed:** clicking a sponsored product works again and
+  goes straight to the clean product page.
+
 ### 5.2.0
 
 - **More reliable:** a single unusual link (a Disqus profile link, a Google
