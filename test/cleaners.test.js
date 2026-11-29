@@ -175,6 +175,26 @@ describe("transformAmazonUrl", () => {
       "https://www.amazon.com/gp/your-account/order-details/?orderID=123-4567890-1234567",
     );
   });
+
+  // Regression: amazonParams strips url=, so a sponsored /sspa/click link used
+  // to lose its destination and become a dead link.
+  it("unwraps a sponsored /sspa/click link to the cleaned product page", () => {
+    assert.equal(
+      transformAmazonUrl(
+        "https://www.amazon.com/sspa/click?ie=UTF8&spc=MTo3NDQzNTQ5NDMyMTc0NjY6MTc5NTk1OTM2MzpzcF9kZXRhaWxfdGhlbWF0aWM6MjAwMTcxODE1ODIwMDk4Ojo6Og&url=%2Fdp%2FB0BV2CB7ST%2Fref%3Dsspa_dk_detail_1%3Fpsc%3D1%26pd_rd_i%3DB0BV2CB7ST%26pd_rd_w%3DMvP8s%26content-id%3Damzn1.sym.4adc092d-0184-45e6-8bd0-773f48fbf8ff%26pf_rd_p%3D4adc092d-0184-45e6-8bd0-773f48fbf8ff%26pf_rd_r%3DWBDE8XCBMNAC9RENYZ9E%26pd_rd_wg%3DSbUnK%26pd_rd_r%3D6ed4195d-d827-4d9e-bede-e737c8b27983%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9kZXRhaWxfdGhlbWF0aWM",
+      ),
+      "https://www.amazon.com/dp/B0BV2CB7ST",
+    );
+  });
+
+  it("unwraps a sponsored link to another site and strips its utm_ params", () => {
+    assert.equal(
+      transformAmazonUrl(
+        "https://www.amazon.com/sspa/click?url=https%3A%2F%2Fshop.example%2Fitem%3Fid%3D7%26utm_source%3Damazon",
+      ),
+      "https://shop.example/item?id=7",
+    );
+  });
 });
 
 // ---------------------------------------------------------------------------
